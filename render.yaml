@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hack-for-green-project
+    runtime: docker
+    plan: free # Change to "starter" or higher if using GPUs/Ollama
+    healthCheckPath: /api/status
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: GROK_API_KEY
+        sync: false # Set this in Render dashboard manually
+      - key: GEMINI_API_KEY
+        sync: false
